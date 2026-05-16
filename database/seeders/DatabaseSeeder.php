@@ -15,11 +15,36 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Admin
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin User',
+            'email' => 'admin@startupbridge.com',
+            'role' => 'admin',
+        ]);
+
+        // Startup
+        $startupUser = User::factory()->create([
+            'name' => 'TechNova Startup',
+            'email' => 'startup@startupbridge.com',
+            'role' => 'startup',
+        ]);
+        $startupUser->startupProfile()->create([
+            'startup_name' => 'TechNova Innovations',
+            'industry' => 'Software',
+            'funding_stage' => 'Seed',
+            'description' => 'A cutting-edge SaaS for the modern age.',
+        ]);
+
+        // Corporate
+        $corporateUser = User::factory()->create([
+            'name' => 'Global Corp',
+            'email' => 'corporate@startupbridge.com',
+            'role' => 'corporate',
+        ]);
+        $corporateUser->corporateProfile()->create([
+            'company_name' => 'Global Corporation Inc.',
+            'industry' => 'Finance',
+            'description' => 'Leading the world in financial technologies.',
         ]);
     }
 }

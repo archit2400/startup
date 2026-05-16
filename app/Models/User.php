@@ -13,16 +13,42 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'email',
         'password',
+        'role',
     ];
+
+    public function startupProfile()
+    {
+        return $this->hasOne(StartupProfile::class);
+    }
+
+    public function corporateProfile()
+    {
+        return $this->hasOne(CorporateProfile::class);
+    }
+
+    public function savedOpportunities()
+    {
+        return $this->belongsToMany(Opportunity::class, 'saved_opportunities')->withTimestamps();
+    }
+
+    public function savedStartups()
+    {
+        return $this->belongsToMany(StartupProfile::class, 'saved_startups')->withTimestamps();
+    }
+
+    public function sentMessages()
+    {
+        return $this->hasMany(Message::class, 'sender_id');
+    }
+
+    public function receivedMessages()
+    {
+        return $this->hasMany(Message::class, 'receiver_id');
+    }
 
     /**
      * The attributes that should be hidden for serialization.
