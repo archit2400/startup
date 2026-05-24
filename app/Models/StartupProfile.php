@@ -21,4 +21,9 @@ class StartupProfile extends Model
     {
         return $this->hasMany(Application::class);
     }
+
+    public function pitches()
+    {
+        return $this->hasMany(Pitch::class);
+    }
 }

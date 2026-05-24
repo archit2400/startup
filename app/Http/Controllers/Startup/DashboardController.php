@@ -19,8 +19,34 @@ class DashboardController extends Controller
         // Count how many applications the current startup has submitted
         $totalApplications = $startupProfile ? $startupProfile->applications()->count() : 0;
         
+        $appliedOpportunityIds = $startupProfile ? $startupProfile->applications()->pluck('opportunity_id')->toArray() : [];
+
         $totalOpportunities = $opportunities->count();
 
-        return view('startup.dashboard', compact('startupProfile', 'opportunities', 'totalOpportunities', 'totalApplications'));
+        $pitches = $startupProfile ? $startupProfile->pitches()->latest()->get() : collect();
+        $totalPitches = $pitches->count();
+
+        $receivedProposals = collect();
+        if ($startupProfile && $totalPitches > 0) {
+            $receivedProposals = \App\Models\Proposal::whereIn('pitch_id', $pitches->pluck('id'))
+                ->with(['pitch', 'corporateProfile.user'])
+                ->latest()
+                ->get();
+        }
+
+        // Fetch startup's submitted applications to check their status (Shortlisted, Rejected, Pending)
+        $myApplications = collect();
+        if ($startupProfile) {
+            $myApplications = $startupProfile->applications()
+                ->with(['opportunity.corporateProfile.user'])
+                ->latest()
+                ->get();
+        }
+
+        return view('startup.dashboard', compact(
+            'startupProfile', 'opportunities', 'totalOpportunities', 
+            'totalApplications', 'appliedOpportunityIds', 
+            'pitches', 'totalPitches', 'receivedProposals', 'myApplications'
+        ));
     }
 }

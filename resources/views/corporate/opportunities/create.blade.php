@@ -36,7 +36,7 @@
                             <!-- Budget -->
                             <div>
                                 <x-input-label for="budget" :value="__('Budget / Funding (Optional)')" class="text-gray-700 dark:text-gray-300 font-semibold" />
-                                <x-text-input id="budget" class="block mt-1 w-full bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700" type="text" name="budget" :value="old('budget')" placeholder="e.g. $50,000 - $100,000" />
+                                <x-text-input id="budget" class="block mt-1 w-full bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700" type="text" name="budget" :value="old('budget')" placeholder="e.g. ₹5,00,000 - ₹10,00,000" />
                                 <x-input-error :messages="$errors->get('budget')" class="mt-2" />
                             </div>
                         </div>

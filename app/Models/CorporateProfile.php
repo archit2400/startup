@@ -20,4 +20,9 @@ class CorporateProfile extends Model
     {
         return $this->hasMany(Opportunity::class);
     }
+
+    public function proposals()
+    {
+        return $this->hasMany(Proposal::class);
+    }
 }

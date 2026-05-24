@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet" />
     <style>
+        html { scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; }
         .glass {
             background: rgba(30, 41, 59, 0.7);
@@ -35,9 +36,9 @@
                     <span class="font-bold text-xl tracking-tight text-white">StartupBridge</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="#" class="text-gray-300 hover:text-white transition font-medium">Features</a>
-                    <a href="#" class="text-gray-300 hover:text-white transition font-medium">Startups</a>
-                    <a href="#" class="text-gray-300 hover:text-white transition font-medium">Corporates</a>
+                    <a href="#features" class="text-gray-300 hover:text-white transition font-medium">Features</a>
+                    <a href="#pitches" class="text-gray-300 hover:text-white transition font-medium">Startups</a>
+                    <a href="#challenges" class="text-gray-300 hover:text-white transition font-medium">Corporates</a>
                 </div>
                 <div class="flex items-center space-x-4">
                     @auth
@@ -98,7 +99,7 @@
                     <div class="text-sm text-gray-400 uppercase tracking-wider font-semibold">Startups</div>
                 </div>
                 <div>
-                    <div class="text-4xl font-bold text-white mb-2">$50M+</div>
+                    <div class="text-4xl font-bold text-white mb-2">₹500Cr+</div>
                     <div class="text-sm text-gray-400 uppercase tracking-wider font-semibold">Invested</div>
                 </div>
                 <div>
@@ -114,7 +115,7 @@
     </div>
 
     <!-- Features Section -->
-    <div class="py-24 relative z-10">
+    <div id="features" class="py-24 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
                 <h2 class="text-3xl font-bold text-white">Everything you need to scale</h2>
@@ -148,6 +149,144 @@
                     <h3 class="text-xl font-bold text-white mb-3">Direct Communication</h3>
                     <p class="text-gray-400">Built-in messaging system to negotiate terms, share pitch decks securely, and collaborate effortlessly.</p>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Innovative Pitches Section -->
+    <div id="pitches" class="py-24 relative z-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-white">Featured Innovative Pitches</h2>
+                    <p class="mt-4 text-gray-400">Discover pioneering technologies and investment opportunities created by our startup members.</p>
+                </div>
+                <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center text-purple-400 hover:text-purple-300 font-medium">
+                    View All Pitches &rarr;
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @forelse($pitches as $pitch)
+                    <div class="glass p-6 rounded-2xl flex flex-col h-full hover:border-purple-500/30 transition duration-300 group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-blue-500/20 to-purple-600/20 border border-purple-500/30 flex items-center justify-center font-bold text-purple-400">
+                                {{ substr($pitch->startupProfile->startup_name ?? 'S', 0, 1) }}
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-400">
+                                    {{ $pitch->startupProfile->startup_name ?? 'Startup Member' }}
+                                </h4>
+                                <span class="text-xs text-purple-400">{{ $pitch->industry }}</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition">{{ $pitch->title }}</h3>
+                        
+                        <p class="text-gray-400 text-sm line-clamp-3 mb-6 flex-grow">
+                            {{ $pitch->description }}
+                        </p>
+                        
+                        @if($pitch->funding_needed)
+                            <div class="mb-4 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-green-500/10 text-green-400 border border-green-500/20 w-fit">
+                                Target: {{ $pitch->funding_needed }}
+                            </div>
+                        @endif
+
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="text-xs text-gray-500 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                {{ $pitch->created_at->diffForHumans() }}
+                            </div>
+                            @auth
+                                <a href="{{ route('dashboard') }}" class="text-sm font-semibold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-4 py-2 rounded-lg transition shadow shadow-purple-500/25">
+                                    Express Interest &rarr;
+                                </a>
+                            @else
+                                <a href="{{ route('login') }}" class="text-sm font-semibold bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white px-4 py-2 rounded-lg transition shadow shadow-purple-500/25">
+                                    Express Interest &rarr;
+                                </a>
+                            @endauth
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-span-full glass p-12 text-center rounded-2xl">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gray-800 flex items-center justify-center mb-4 border border-gray-700">
+                            <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-medium text-white mb-2">No active pitches</h3>
+                        <p class="text-gray-400">Our startups are currently preparing their pitches. Check back soon!</p>
+                    </div>
+                @endforelse
+            </div>
+            
+            <div class="mt-8 text-center sm:hidden">
+                <a href="{{ route('login') }}" class="inline-flex items-center text-purple-400 hover:text-purple-300 font-medium">
+                    View All Pitches &rarr;
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Challenges Section -->
+    <div id="challenges" class="py-24 relative z-10 bg-gray-900/50 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-white">Latest Innovation Challenges</h2>
+                    <p class="mt-4 text-gray-400">Discover active opportunities posted by leading corporate partners.</p>
+                </div>
+                <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center text-purple-400 hover:text-purple-300 font-medium">
+                    View All Challenges &rarr;
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @forelse($opportunities as $opportunity)
+                    <div class="glass p-6 rounded-2xl flex flex-col h-full hover:border-purple-500/30 transition duration-300 group">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-gray-700 to-gray-600 flex items-center justify-center font-bold text-gray-400">
+                                {{ substr($opportunity->corporateProfile->company_name ?? 'C', 0, 1) }}
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-medium text-gray-400">
+                                    {{ $opportunity->corporateProfile->company_name ?? 'Corporate Partner' }}
+                                </h4>
+                                <span class="text-xs text-purple-400">{{ $opportunity->industry }}</span>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-purple-300 transition">{{ $opportunity->title }}</h3>
+                        
+                        <p class="text-gray-400 text-sm line-clamp-3 mb-6 flex-grow">
+                            {{ $opportunity->description }}
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-800">
+                            <div class="text-xs text-gray-500 flex items-center">
+                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                {{ \Carbon\Carbon::parse($opportunity->deadline)->format('M d') }}
+                            </div>
+                            <a href="{{ route('login') }}" class="text-sm font-medium text-white hover:text-purple-400 transition">
+                                Apply Now &rarr;
+                            </a>
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-span-full glass p-12 text-center rounded-2xl">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gray-800 flex items-center justify-center mb-4 border border-gray-700">
+                            <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-lg font-medium text-white mb-2">No active challenges</h3>
+                        <p class="text-gray-400">Our corporate partners are currently crafting new opportunities. Check back soon!</p>
+                    </div>
+                @endforelse
+            </div>
+            
+            <div class="mt-8 text-center sm:hidden">
+                <a href="{{ route('login') }}" class="inline-flex items-center text-purple-400 hover:text-purple-300 font-medium">
+                    View All Challenges &rarr;
+                </a>
             </div>
         </div>
     </div>
